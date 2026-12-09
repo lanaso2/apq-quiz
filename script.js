@@ -3,6 +3,24 @@ const Steps = document.querySelectorAll('.question-step');
 const NextButton = document.querySelector('#next-button');
 const SubmitButton = document.querySelector('#quiz-form button[type="submit"]');  
 
+const TitleCard = document.getElementById('title-card');
+const StartButton = document.getElementById('start-button');
+const QuizCard = document.getElementById('quiz-card');
+
+if (StartButton && TitleCard && QuizCard) {
+    StartButton.addEventListener('click', () => {
+        TitleCard.hidden = true;
+        QuizCard.hidden = false;
+        index = 0;
+        render(index);
+    });
+}
+
+if (TitleCard && QuizCard) {
+    QuizCard.hidden = true;
+    TitleCard.hidden = false;
+}
+
 function render(index) {
   Steps.forEach((el, idx) => {
     el.hidden = idx !== index;
